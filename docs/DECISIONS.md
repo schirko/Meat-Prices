@@ -791,10 +791,36 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   first as the cover thumbnail. It then copies whichever files exist to
   `scott/meat-prices/presentation/` and fills in each button's file size. Missing files
   are skipped; with none, the section and its header button are left out.
+  If there's no HTML export (the menu doesn't always offer one), the build makes the
+  web version itself: one offline page showing every slide image in order. The site's
+  presentation folder is emptied before each copy, so files from an earlier export
+  can't linger there (added 2026-11-30, after old September files did).
 - **Also on the front page:** a byline linking to CornerpostLogic.com, Scott's company
   site, under the header buttons and in the footer.
 - **The portfolio card:** owned by the portfolio project (D41). The card's new
   "Presentation" button text was given to Scott to pass on, not edited here.
 - **Why:** business audiences want the analysis told as a story, not only notebooks and
   charts. Offering the common formats lets an employer open it however they work.
+
+## D44. Keep months that roll off USDA's "recent" price-spread files (2026-11-24)
+
+- **What happened:** the November 2026 refresh (adding October) stopped at the data
+  checks. Chicken's April 2026 price-spread values were suddenly missing.
+- **Why:** USDA ERS publishes chicken's recent prices in a file that covers only the
+  last six months. Adding October pushed April off the end, and ERS's long-history file
+  doesn't reach April yet. Beef and pork come from longer files, so they weren't hit.
+  The check worked as intended: the refresh refused to publish, and the current data was
+  left alone.
+- **Decided:** when reading each ERS file, `src/ers.py` also reads the copies saved by
+  earlier downloads (`data/raw/ers_YYYYMMDD/`). The newest download wins wherever they
+  overlap, so USDA revisions still come through, and a month that rolled off is kept
+  from the last download that had it. Rebuilding an older download uses only downloads
+  up to that date, so past results can be reproduced.
+- **Checked:** rebuilt from the real November download, the price-spread table matches
+  the current one exactly (no value moved more than 0.5%), with chicken's April restored
+  and October added for all three meats. A new test recreates the problem
+  (`test_ers_keeps_months_that_rolled_off_the_recent_file`).
+- **Limit:** this needs the earlier downloads. `data/raw/` isn't in git, so on a fresh
+  copy of the project the first refresh could hit the same gap until ERS's long-history
+  file catches up. Keep the old `ers_*` folders; they're small.
 

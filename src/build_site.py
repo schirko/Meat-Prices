@@ -23,6 +23,7 @@ Every page carries a noindex tag; schirko.com also sends a noindex header.
 import os
 import re
 import shutil
+import stat
 from datetime import date
 from string import Template
 
@@ -371,6 +372,35 @@ def slides_from_pdf():
     print(f"  made {zip_path.name} and cover.png from the PDF ({n} slides)")
 
 
+def slides_html_from_zip(zip_path, dest):
+    """Write a single, offline web page that shows every slide image in order (D43)."""
+    import base64
+    import zipfile
+    with zipfile.ZipFile(zip_path) as z:
+        names = sorted(n for n in z.namelist() if n.lower().endswith(".png"))
+        imgs = [base64.b64encode(z.read(n)).decode("ascii") for n in names]
+    slides = "\n".join(
+        f'<section id="slide-{i}"><img src="data:image/png;base64,{b}" alt="Slide {i} of {len(imgs)}"></section>'
+        for i, b in enumerate(imgs, start=1))
+    dest.write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Why does meat cost so much now? (presentation)</title>
+<style>
+body {{ margin: 0; background: #1F1B18; color: #FAF8F5; font: 15px/1.5 system-ui, sans-serif; }}
+header {{ max-width: 1280px; margin: 0 auto; padding: 18px 16px 4px; }}
+header p {{ margin: 0; color: #CFC6BD; }}
+section {{ max-width: 1280px; margin: 14px auto; padding: 0 16px; }}
+img {{ width: 100%; height: auto; display: block; border-radius: 6px; }}
+</style></head><body>
+<header><b>Why does meat cost so much now?</b>
+<p>Scott Schirkofsky · {len(imgs)} slides · schirko.com/scott/meat-prices</p></header>
+{slides}
+</body></html>
+""", encoding="utf-8")
+
+
 def presentation_html():
     """Copy the exported presentation files to the site and return the front page section.
 
@@ -383,10 +413,28 @@ def presentation_html():
         print("  no exported presentation files in presentation/; section left out")
         return ""
     out = SITE_DIR / "presentation"
-    out.mkdir(exist_ok=True)
+    if out.exists():  # start clean, so files from an earlier export can't linger on the site
+        def _force(func, path, _exc):   # Windows: a read-only file can't be deleted until made writable
+            os.chmod(path, stat.S_IWRITE)
+            func(path)
+        shutil.rmtree(out, onexc=_force)
+    out.mkdir()
     for f in found:
         shutil.copy2(sources[f], out / f)
         print(f"  {sources[f].name} -> {f} ({_size(sources[f]).replace('&nbsp;', ' ')})")
+
+    # No HTML export (the export menu doesn't always offer one): make an offline web
+    # version from the slide images instead (D43).
+    html_name = "meat-prices-story.html"
+    if html_name not in found and "meat-prices-story-slides.zip" in found:
+        made = out / html_name
+        slides_html_from_zip(PRESENTATION_DIR / "meat-prices-story-slides.zip", made)
+        sources[html_name] = made
+        found = {**{k: v for k, v in found.items() if k != "meat-prices-story-slides.zip"},
+                 html_name: PRESENTATION_FILES[html_name],
+                 "meat-prices-story-slides.zip": found["meat-prices-story-slides.zip"]}
+        found = {k: found[k] for k in PRESENTATION_FILES if k in found}   # keep button order
+        print(f"  made {html_name} from the slide images ({_size(made).replace('&nbsp;', ' ')})")
 
     cover = ""
     if (PRESENTATION_DIR / "cover.png").exists():
