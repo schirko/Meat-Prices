@@ -1,6 +1,6 @@
 # Meat Price Explorer
 
-[![tests](https://github.com/schirko/meat-prices/actions/workflows/tests.yml/badge.svg)](https://github.com/schirko/meat-prices/actions/workflows/tests.yml)
+[![tests](https://github.com/schirko/Meat-Prices/actions/workflows/tests.yml/badge.svg)](https://github.com/schirko/Meat-Prices/actions/workflows/tests.yml)
 
 **Project site:** [schirko.com/scott/meat-prices](https://schirko.com/scott/meat-prices/), with the summary, charts, every notebook and the project docs as readable pages.
 **[Explore the data](https://schirko.com/scott/meat-prices/explore.html):** an interactive page to pick a meat, switch to inflation-adjusted prices, drill into any year, and see the events and who gets each dollar.

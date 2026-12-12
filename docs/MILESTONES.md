@@ -134,6 +134,13 @@ problems before they reach the app (D29, D31).
 
 Newest first. One entry per finished item.
 
+### 2026-12-11: GitHub repository renamed to Meat-Prices
+- **Done:** the repository is now `schirko/Meat-Prices` (was `schirko/meat-prices`).
+  Updated the README's test badge and the site's two "View code on GitHub" links. GitHub
+  redirects the old address, so nothing broke in the meantime. The local folder, the site
+  address (schirko.com/scott/meat-prices) and the notes about the retired GitHub Pages
+  site keep the old lowercase name on purpose.
+
 ### 2026-11-26: October 2026 data refresh
 - **Done:**
   - Refreshed the data through October 2026. The first run stopped at the checks
