@@ -22,6 +22,7 @@ Every page carries a noindex tag; schirko.com also sends a noindex header.
 """
 import os
 import re
+import html
 import shutil
 import stat
 from datetime import date
@@ -489,6 +490,47 @@ def check_site_dir():
                          "This project only writes inside scott/meat-prices/ (D41).")
 
 
+def site_milestones():
+    """Read docs/Site-Milestones.md (the shared IntelliDec format) for the front page (D45).
+
+    Returns (line_html, section_html). The line sits near the top of the page; the section
+    lists each milestone with its status and done date, without the internal detail."""
+    path = config.PROJECT_ROOT / "docs" / "Site-Milestones.md"
+    if not path.exists():
+        print("  no docs/Site-Milestones.md; milestone line left out")
+        return "", ""
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and cells[0] not in ("#", "") and not set(cells[0]) <= set("-:"):
+            num, name, status, _target, done = cells
+            rows.append({"num": num, "name": name, "status": status,
+                         "done": "" if done in ("—", "-", "") else done})
+    if not rows:
+        return "", ""
+    counted = [r for r in rows if r["status"] != "Parked"]   # parked items aren't part of the plan's count
+    finished = [r for r in counted if r["status"] == "Done"]
+    nxt = next((r for r in counted if r["status"] != "Done"), None)
+    if nxt is None:
+        text = f"All {len(counted)} milestones done · last finished {finished[-1]['done']}" if finished else ""
+    else:
+        text = f"Milestone {counted.index(nxt) + 1} of {len(counted)} · {nxt['name']}"
+    line_html = f'<p class="milestone-line"><a href="#milestones">{html.escape(text)}</a></p>' if text else ""
+    body = "\n".join(
+        f'<tr><td>{html.escape(r["name"])}</td><td><span class="ms ms-{r["status"].lower()}">'
+        f'{html.escape(r["status"])}</span></td><td>{html.escape(r["done"]) or "—"}</td></tr>'
+        for r in rows)
+    section = f"""<h2 id="milestones">Milestones</h2>
+<p class="note">The project ran on a written plan. Each milestone, its status and the day it was finished:</p>
+<table class="milestones"><thead><tr><th>Milestone</th><th>Status</th><th>Done</th></tr></thead>
+<tbody>
+{body}
+</tbody></table>
+<p class="note">Every item, decision and check behind these is in the <a href="docs/MILESTONES.html">full plan and progress log</a>.</p>"""
+    print(f"  milestones: {text}")
+    return line_html, section
+
+
 def main():
     check_site_dir()
     SITE_DIR.mkdir(parents=True, exist_ok=True)
@@ -516,6 +558,7 @@ def main():
 
     base = m["cpi_all_items"].last_valid_index()
     groceries = m["cpi_food_at_home_2015eq100"].dropna()
+    milestone_line, milestones = site_milestones()
     values = {
         "latest_month": n["latest month"],
         "beef_nominal": n["beef nominal change since 2015 (%)"],
@@ -539,6 +582,8 @@ def main():
         "backbar": BACKBAR,
         "presentation": presentation,
         "presentation_link": '<a class="btn" href="#presentation">The presentation</a>' if presentation else "",
+        "milestone_line": milestone_line,
+        "milestones": milestones,
     }
     page = Template(TEMPLATE.read_text(encoding="utf-8")).substitute(values)
     (SITE_DIR / "index.html").write_text(page, encoding="utf-8")

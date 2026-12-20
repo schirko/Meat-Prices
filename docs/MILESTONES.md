@@ -134,6 +134,20 @@ problems before they reach the app (D29, D31).
 
 Newest first. One entry per finished item.
 
+### 2026-12-19: Milestone progress on the front page (D45)
+- **Done:** added `docs/Site-Milestones.md` (shared format), a milestone line under the
+  front page's header and a "Milestones" section listing each milestone with its status
+  and done date, plus a link from the notebooks section to the notebooks index. Asked
+  for by the portfolio project.
+- **Checked:** the line and section render from the file (all done, and with one
+  milestone still open); the notebooks index lists all 11 notebooks.
+
+### 2026-12-18: November 2026 data refresh
+- **Done:** refreshed through November 2026; all checks and 24 tests passed; no past
+  values revised. Pork after inflation −23% (was −24%), chicken −17% (was −16%); beef
+  unchanged at +62% (+14% after inflation), $6.76 a pound.
+- **Next:** re-run notebooks 07–13 and update the write-ups and presentation.
+
 ### 2026-12-11: GitHub repository renamed to Meat-Prices
 - **Done:** the repository is now `schirko/Meat-Prices` (was `schirko/meat-prices`).
   Updated the README's test badge and the site's two "View code on GitHub" links. GitHub

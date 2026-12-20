@@ -65,6 +65,15 @@ figcaption { color: #5f5852; font-size: 14px; padding: 8px 6px 2px; }
 .nbs .blurb { display: block; color: var(--muted); font-size: 15px; margin-left: 36px; }
 .note { color: var(--muted); font-size: 15.5px; }
 .byline { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.milestone-line { margin: 8px 0 0; font-size: 15px; font-weight: 600; }
+.milestone-line a { color: var(--accent); text-decoration: none; }
+.milestone-line a:hover { text-decoration: underline; }
+table.milestones { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line);
+                   border-radius: 10px; overflow: hidden; font-size: 15px; }
+table.milestones th, table.milestones td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+table.milestones th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.ms { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.ms-done { color: #2F7A4B; } .ms-parked { color: var(--muted); }
 .deck { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 24px; align-items: start;
         background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
 .deck-thumb { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
@@ -103,6 +112,7 @@ ${backbar}
     <a class="btn" href="https://github.com/schirko/Meat-Prices">View code on GitHub</a>
   </div>
   <p class="byline">By Scott Schirkofsky · <a href="https://cornerpostlogic.com">CornerpostLogic.com</a></p>
+  ${milestone_line}
 </header>
 
 <section class="stats" aria-label="Headline numbers">
@@ -176,6 +186,9 @@ and what it means.</p>
 <ul class="nbs">
 ${notebooks}
 </ul>
+<p class="note"><a href="/scott/meat-prices/notebooks/">All notebooks on one page</a></p>
+
+${milestones}
 
 <h2>More</h2>
 <p><a href="docs/FINDINGS.html">Findings and methods explained</a> ·

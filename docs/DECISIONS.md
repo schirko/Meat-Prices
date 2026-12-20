@@ -824,3 +824,25 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   copy of the project the first refresh could hit the same gap until ERS's long-history
   file catches up. Keep the old `ers_*` folders; they're small.
 
+## D45. Show milestone progress and the notebooks index on the front page (2026-12-19)
+
+- **Asked by:** the portfolio project (owner of schirko.com/scott), so every project
+  page shows that the work ran on a written plan and where its notebooks are.
+- **Decided:**
+  - New `docs/Site-Milestones.md` in the shared IntelliDec format (a "Current Status"
+    block, then a # | Milestone | Status | Target date | Done date table). It
+    summarises the full plan in `MILESTONES.md`, which stays the detailed record. The
+    presentation (item 7.3 in the full plan) is its own milestone there, and the
+    optional scheduled refresh (item 6.5) is listed as Parked.
+  - `build_site` reads that table at every build and adds one line under the header
+    buttons: "Milestone N of M · name", or "All M milestones done · last finished
+    date" once everything is done. Parked milestones aren't counted. The line links
+    to a new "Milestones" section near the bottom of the front page (`#milestones`)
+    that lists each milestone with its status and done date, without internal detail,
+    and links to the full plan.
+  - The notebooks index (`/scott/meat-prices/notebooks/`, one line per notebook) already
+    existed; the front page's notebooks section now links to it, and keeps its
+    `#notebooks` id for the portfolio card.
+- **Why:** employers see progress at a glance, and the line can't go stale because
+  it's built from the same file the project updates.
+
