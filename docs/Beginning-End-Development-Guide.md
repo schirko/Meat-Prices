@@ -65,6 +65,7 @@ Monthly refreshes, fixes and requests are in the change log below.
 | 2026-11-26 | October 2026 data refresh; write-ups and deck updated | Numbers checked against notebook output | MILESTONES log |
 | 2026-11-30 | Build empties the site's presentation folder first; makes the web version when there's no HTML export | Tested with the real PDF; live page checked | D43 |
 | 2026-12-11 | GitHub repo renamed to `Meat-Prices`; links updated | GitHub API confirmed the name; pushed commit checked | MILESTONES log |
-| 2026-12-18 | November 2026 data refresh (data); write-ups pending | All checks and 24 tests passed; no revisions | MILESTONES log |
+| 2026-12-18 | November 2026 data refresh (data) | All checks and 24 tests passed; no revisions | MILESTONES log |
 | 2026-12-19 | Milestone line, Milestones section and notebooks index link on the front page | Rendered and checked; built page verified | D45 |
 | 2026-12-19 | Project documents added: Training Guide, User's Manual, Learning Guide, this guide, Enhancements and Bugs, Fallback Guide, Disaster Recovery, Security, Pre-Launch Checklist, credits | Read through against the code and docs | — |
+| 2026-12-19 | November write-ups: README, findings guide, deck (new charts and numbers); notebook 07 privacy fix | Each number checked against notebooks 12–13 and the master table; notebooks searched for the user folder | Enhancements #3, #5 |

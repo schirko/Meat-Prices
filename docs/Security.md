@@ -22,7 +22,7 @@ secret or personal detail, and publishing something by mistake.
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-19 | Search tracked files for keys, `.env` and email addresses | No keys, `.env` not tracked, no email addresses |
-| 2026-12-19 | Search tracked files for personal paths | One found: notebook 07's saved warning shows the Windows user folder. Logged as Enhancements-and-Bugs #3 |
+| 2026-12-19 | Search tracked files for personal paths | One found: notebook 07's saved warning shows the Windows user folder. Logged as Enhancements-and-Bugs #3; fixed the same day |
 | 2026-12-19 | Built front page: noindex tag and back bar present | Present |
 | 2026-12-19 | Outside scripts and stylesheets on the built pages | Google Fonts (front page); MathJax and require.js from cdnjs (notebook pages); nothing else |
 

@@ -146,7 +146,10 @@ Newest first. One entry per finished item.
 - **Done:** refreshed through November 2026; all checks and 24 tests passed; no past
   values revised. Pork after inflation −23% (was −24%), chicken −17% (was −16%); beef
   unchanged at +62% (+14% after inflation), $6.76 a pound.
-- **Next:** re-run notebooks 07–13 and update the write-ups and presentation.
+- **Then (2026-12-19):** re-ran notebooks 07–13; updated the README, findings guide and
+  presentation. The story is unchanged: the event tests came out the same; the 2026
+  beef check is $6.86 actual vs $6.18 predicted (+11%, just above the $5.57–$6.85 range);
+  ranchers got 84% of beef's real rise since 2019, stores 48%, packers −32%.
 
 ### 2026-12-11: GitHub repository renamed to Meat-Prices
 - **Done:** the repository is now `schirko/Meat-Prices` (was `schirko/meat-prices`).
