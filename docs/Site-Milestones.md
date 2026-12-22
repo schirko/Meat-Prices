@@ -3,8 +3,10 @@
 ## Current Status
 
 - **Status:** Done
-- **Updated:** 2026-12-19
+- **Updated:** 2026-12-22
 - **Summary:** Live at schirko.com/scott/meat-prices and refreshed by hand each month (data through November 2026).
+- **Security checklist:** 3
+- **Docs standard:** 11 (partial, see #15)
 
 | # | Milestone | Status | Target date | Done date |
 |---|---|---|---|---|
