@@ -11,7 +11,7 @@ free government data, combines it into one monthly table, tests which news event
 moved prices, measures the chain drought → ranchers sell cows → smaller herd → higher
 beef price, works out who gets each retail dollar, and reaches a verdict. It's published as
 a static website (front page, interactive explorer, notebooks, docs, a presentation) inside
-Scott's portfolio at schirko.com/scott/meat-prices.
+The owner's portfolio at schirko.com/scott/meat-prices.
 
 ## How the pieces fit
 
@@ -65,3 +65,17 @@ master table ──> src/presentation_charts.py ──> deck charts ──> Clau
 | What's left to do | `Enhancements-and-Bugs.md` |
 | The findings in plain language | `FINDINGS.md` |
 | Every data column | `DATA_DICTIONARY.md` |
+
+## Rules for working on this project
+
+One line each, with why. This is the one place these rules live.
+
+1. Write only inside `scott\meat-prices\` and its screenshot in the Schirko folder; never `scott\index.html` (the portfolio project owns it, D41).
+2. Never commit `.env` or put a key in a document, chat or error message (the keys are the only secrets, Security.md).
+3. Never bypass the refresh's checks; a stop means something changed at a source (D31, D44).
+4. Keep the old `data\raw\ers_*` download folders: the price-spread fix reads them (D44).
+5. Delete the old presentation exports before re-exporting, or the build may pick an old file (D43).
+6. Reload from disk in PyCharm before editing a document Claude changed (an older open copy has overwritten newer ones, Enhancements #8).
+7. Refer to people by role in documents ("the owner"); the owner may be named only on the portfolio pages themselves (Project Docs Standard, rule 13).
+8. Numbers in the write-ups come from the notebooks and the master table, never typed from memory (D38, D42).
+9. The owner runs git; Claude gives the commands (instructions).

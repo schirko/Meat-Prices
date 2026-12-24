@@ -4,6 +4,55 @@ The main record of the project: every phase, what was built, why, and how it was
 plus the change log. Item-by-item detail is in the progress log of `MILESTONES.md`;
 the reasoning is in `DECISIONS.md`.
 
+## Overview
+
+Meat Price Explorer explains why U.S. beef, pork and chicken cost what they do now, using free
+government data (Project-Brief.md).
+
+- **Folder:** `B:\Development\Python\Meat-Prices` on the owner's PC
+- **Code:** GitHub, `schirko/Meat-Prices` (public)
+- **Live:** https://schirko.com/scott/meat-prices/ (static pages inside the portfolio, built into
+  `B:\Development\Python\Schirko\scott\meat-prices\`)
+- **Other documents:** Project-Brief.md, Site-Milestones.md, Enhancements-and-Bugs.md,
+  Learning-Guide.md, Training-Guide.md, Users-Manual.md, Fallback-Guide.md, Disaster-Recovery.md,
+  Security.md, Pre-Launch-Checklist.md; plus the project's own FINDINGS.md, DECISIONS.md,
+  MILESTONES.md, DATA_SOURCES.md, DATA_DICTIONARY.md and PRESENTATION_PLAN.md
+
+## Tech stack and outside services
+
+| Part | What | Notes |
+|---|---|---|
+| Language | Python 3.14 on the owner's PC; 3.12 in GitHub Actions | Packages in `requirements.txt` (not yet pinned: Enhancements #9) |
+| Analysis | pandas, statsmodels, matplotlib, Jupyter (run in PyCharm) | Notebooks 01–13 in `notebooks\` |
+| Site build | `src/build_site.py`: nbconvert, mistune, string templates; PyMuPDF for slide images | Static HTML, no server code |
+| Tests | pytest (25 tests), GitHub Actions on every push | `tests\` |
+| Hosting | schirko.com's Coolify app on the company VPS (OVHcloud) | Owned by the Schirko project; server in Shared-Infrastructure-Recovery.md |
+| BLS Public Data API | Retail prices and CPI | Free key (`BLS_API_KEY` in `.env`); version 2 allows 500 requests a day |
+| USDA NASS Quick Stats API | Cattle herd and slaughter | Free key (`NASS_API_KEY` in `.env`); 50,000 rows per request |
+| USDA ERS Meat Price Spreads | Rancher, packer and store shares | Public CSV files, no key |
+| U.S. Drought Monitor | Drought in cattle country | Public web service, no key |
+| Claude Slides | The presentation deck | In the owner's Claude account; exports in `presentation\` |
+| Local AI models | None used | — |
+
+## Decisions
+
+The full record, with every option and reason, is `DECISIONS.md` (D1–D45). The choices that shape
+the project most:
+
+| Date | Decision | Options considered | Why | Revisit if |
+|---|---|---|---|---|
+| 2026-10-26 | Free official data only (D4) | Paid data feeds | Anyone can check every number | A needed series is only available paid |
+| 2026-10-26 | Show prices at the time and after inflation (D5, D27) | Only one view | Separates "meat got dearer" from "everything did" | — |
+| 2026-11-13 | One-command refresh that publishes only if checks pass (D31) | Re-run notebooks by hand | Safe, repeatable monthly updates | A source changes format often |
+| 2026-11-14 | Test events against ordinary months (D34) | Model intervals alone | The first method flagged about 30% of ordinary months | — |
+| 2026-11-15 | Measure the supply chain one link at a time (D37) | One combined model | Each step can be checked on its own | More years of data allow monthly models |
+| 2026-11-15 | Define "justified" before judging (D38) | A judgement call | The verdict can't drift with the numbers | — |
+| 2026-11-15 | Static site inside the portfolio, not Streamlit (D36, D39) | Streamlit app, GitHub Pages | No server to run; hidden from search engines | The explorer needs live queries |
+| 2026-11-16 | This project writes only its own folder (D41) | Editing the portfolio card | Clear ownership between projects | — |
+| 2026-11-19 | Tell the story as a presentation with downloads (D43) | Notebooks only | Business readers want a story | — |
+| 2026-11-24 | Keep months that roll off USDA's recent files (D44) | Wait for USDA's history file | The refresh would stop for months | USDA changes its file layout |
+| 2026-12-19 | Milestone progress on the front page (D45) | — | Asked for by the portfolio project | — |
+
 ## Phase 0: Setup (2026-10-26)
 
 - **Built:** scope and questions (README), a mockup of the main page, folder structure,
@@ -71,3 +120,4 @@ Monthly refreshes, fixes and requests are in the change log below.
 | 2026-12-19 | November write-ups: README, findings guide, deck (new charts and numbers); notebook 07 privacy fix | Each number checked against notebooks 12–13 and the master table; notebooks searched for the user folder | Enhancements #3, #5 |
 | 2026-12-22 | Security review against the IntelliDec security checklist v3: all 53 items recorded in Security.md (7 Done, 4 Partly, 3 Not yet, 23 Doesn't apply, 16 Shared); Secrets, Privacy and legal, Incident plan and before-push sections added; NASS errors no longer repeat the address that holds the key | Full git history pattern-scanned (no secrets); code searched for shell calls and string-built queries; explorer input handling read; 25 tests pass on a fresh clone, including the new security test | Security.md; Enhancements #9–14 |
 | 2026-12-22 | Project-Brief.md written (after the fact, restating the original scope in the standard's shape); Docs standard line added as "11 (partial)" | Brief checked against the README, MILESTONES.md and the decisions it cites | Enhancements #15, #16 |
+| 2026-12-23 | Desk letters: Security.md given the "Hosted by schirko.com" line and the corrected two-part history scan (no matches); rule 13 applied (roles, not names, in every document, the README and code comments); Disaster-Recovery links to Shared-Infrastructure-Recovery.md and gains Emergency plan and Restore tests; Upkeep, Rules for working on this project, an owner section in the Users Manual; Overview, Tech stack and Decisions here; task list given a Closed column and priority meanings; Instructions 15 and Docs standard 11 recorded | Searched every document for names; history scan re-run on all 55 commits; documents read through after editing | Desk letters of 2026-12-22 and 2026-12-23 |

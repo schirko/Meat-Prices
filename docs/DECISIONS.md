@@ -447,13 +447,13 @@ Format: **what we decided**, **why**, and **what we considered instead**.
 - **Notebooks stay:** they remain the readable, step-by-step record of how and
   why each step works.
 
-## D30. Host the app on Scott's VPS, not Streamlit Community Cloud (2026-11-13)
+## D30. Host the app on the owner's VPS, not Streamlit Community Cloud (2026-11-13)
 
-- **Decided:** the app runs on Scott's own VPS and is featured on his
+- **Decided:** the app runs on the owner's own VPS and is featured on his
   portfolio site. This replaces the Streamlit Community Cloud plan in D12; the
   rest of D12 still holds (public repo; the app reads committed processed data
   and needs no API keys).
-- **Why:** all of Scott's sites and apps are hosted on his VPS, and the
+- **Why:** all of the owner's sites and apps are hosted on his VPS, and the
   portfolio site will link to each project. Self-hosting also makes the monthly
   scheduled refresh (D29) simple: it runs on the same server as the app.
 - **What changes:** Milestone 7 (publish) now covers running Streamlit as a
@@ -461,10 +461,10 @@ Format: **what we decided**, **why**, and **what we considered instead**.
 
 ## D31. How the refresh and tests work (2026-11-13)
 
-Scott asked me to make these calls while building Milestone 6; each can be revisited.
+The owner asked me to make these calls while building Milestone 6; each can be revisited.
 
 - **Notebooks keep their own code; `src/` is the production path.** Rewriting the
-  notebooks to call `src/` would have changed files Scott has already reviewed and
+  notebooks to call `src/` would have changed files the owner has already reviewed and
   committed. Instead, `src/` was written from the notebooks' final code and **checked
   against them**: an offline refresh from the 2026-10-26 raw files reproduced every
   processed file and the master table exactly (largest difference about 6 × 10⁻¹⁴, i.e.
@@ -501,7 +501,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
 
 ## D32. Portfolio links to the GitHub repo for now; app hosting deferred (2026-11-14)
 
-- **Decided:** Scott's portfolio (schirko.com/scott) will link to this project's
+- **Decided:** The owner's portfolio (schirko.com/scott) will link to this project's
   public GitHub repository rather than a hosted app at schirko.com/scott/meat-prices.
   Hosting the app on the VPS (Milestone 7.1, D30) is deferred, not cancelled.
 - **Why:** the app isn't built yet, and a running Streamlit app needs server setup
@@ -573,7 +573,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   2. Fills the latest numbers into `src/site_template.html` to write `docs/index.html`.
   3. Exports every notebook, with its saved outputs, to `docs/notebooks/*.html`.
   A `.nojekyll` file tells GitHub to serve the files as they are.
-- **Why:** Scott's portfolio card needs two links, one to the code and one to the
+- **Why:** The owner's portfolio card needs two links, one to the code and one to the
   project itself. GitHub Pages is free for public repositories and needs no server, so
   it replaces VPS hosting for now (D32). Building from the data means the headline
   numbers can't drift out of date after a refresh. Exported notebook pages also avoid
@@ -581,7 +581,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
 - **Why `docs/` and not a separate branch:** GitHub Pages can serve `docs/` on master
   directly, with no extra branch or workflow file. The Markdown docs in the same folder
   are linked on GitHub instead of being turned into pages.
-- **Kept out of search engines (Scott's choice):** every page carries
+- **Kept out of search engines (the owner's choice):** every page carries
   `<meta name="robots" content="noindex, nofollow">`. Search engines that honor the tag
   (Google, Bing and the other major ones) leave the pages out of their results. People
   with the link, such as visitors from the portfolio, can still open them. A `robots.txt`
@@ -600,7 +600,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   - The project site moves from GitHub Pages (D35, now unpublished) to
     **schirko.com/scott/meat-prices/**.
   - `python -m src.build_site` writes the finished site into the folder named by
-    `SITE_DIR` in `.env`. On Scott's PC that is `Schirko\scott\meat-prices`, the
+    `SITE_DIR` in `.env`. On the owner's PC that is `Schirko\scott\meat-prices`, the
     portfolio folder of his schirko.com project.
   - A push of the Schirko project makes Coolify rebuild schirko.com, which serves
     `/scott/` publicly.
@@ -608,7 +608,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
     the portfolio card both link to it.
   - The project docs (decisions, data sources, column dictionary, milestones) are also
     published as pages on the site.
-- **Why:** Scott wanted the project site kept out of public view more than the code.
+- **Why:** The owner wanted the project site kept out of public view more than the code.
   On his own VPS, schirko.com keeps every page out of search engines (an
   `X-Robots-Tag: noindex` header on every response, plus the tag in each page), and he
   controls who can reach it. Search engines can't be stopped from indexing a public
@@ -684,7 +684,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   is generated by `python -m src.build_site` from `src/explore_template.html`, with the
   data written into the page as JSON. The charts are drawn with plain JavaScript (SVG),
   with no chart library and no outside scripts.
-- **Why (Scott's choice, option A):** schirko.com serves the site as files, so a
+- **Why (the owner's choice, option A):** schirko.com serves the site as files, so a
   Streamlit app would need a second always-running service in Coolify on the VPS, plus
   its own upkeep. A static page deploys exactly like the rest of the site, loads
   instantly, works on phones, and can't break from a server going down. With a few
@@ -727,14 +727,14 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
 - **Local preview:** with absolute paths, the bar is unstyled when pages are opened as
   files from `site/`. It looks right on schirko.com.
 
-## D41. This project writes only inside scott/meat-prices/ (2026-11-16, Scott's standing rule)
+## D41. This project writes only inside scott/meat-prices/ (2026-11-16, the owner's standing rule)
 
 - **Rule:** this project owns `scott/meat-prices/` and its card screenshot
   `scott/images/screenshots/meat-prices.png`, nothing else in the Schirko project. The
   portfolio project owns `scott/index.html` and `scott/styles.css`, and this project
   never writes them.
 - **Card changes:** if the Meat Price Explorer card on the portfolio needs to change,
-  this project supplies the new text, and Scott passes it to the portfolio project.
+  this project supplies the new text, and the owner passes it to the portfolio project.
 - **Build script:** `python -m src.build_site` never wrote `scott/index.html`. Every
   file goes inside `SITE_DIR`, and its `index.html` is this project's front page,
   `scott/meat-prices/index.html`. There was no step to remove. To keep it that way,
@@ -744,9 +744,9 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   was edited by hand from this project twice on 2026-11-15: pointing it at
   `meat-prices/`, then removing and restoring its GitHub button (D36). A change-log row
   was also added to the Schirko project's development guide. Under this rule, both
-  would now go through Scott to the portfolio project.
+  would now go through the owner to the portfolio project.
 
-## D42. Write for a smart reader with little analytical training (2026-11-16, Scott's standard)
+## D42. Write for a smart reader with little analytical training (2026-11-16, the owner's standard)
 
 - **Decided:** the findings and their explanations are written so a smart person with
   little analytical training can read the whole project and understand it.
@@ -763,7 +763,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   - The most technical notebooks (08, 11, 12 and 13), which each get a "Reading guide"
     cell at the top that explains their terms and points to the bottom line.
 - **Why:** the site is for employers and the general public as well as data
-  scientists, and Scott uses it to learn from and to explain the project.
+  scientists, and the owner uses it to learn from and to explain the project.
 - **Going forward:** new write-ups (notebook "How to read it" and "What it means"
   sections, site text, the explorer's notes) follow the same standard.
 
@@ -783,7 +783,7 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   - PowerPoint (.pptx), editable, with speaker notes;
   - Web page (.html), one file that works offline, which is also what "View" opens;
   - Slide images, every slide as a PNG, zipped.
-- **How the files get there:** Scott exports the PDF, PowerPoint and HTML from the
+- **How the files get there:** The owner exports the PDF, PowerPoint and HTML from the
   deck's Share > Export menu into `presentation/` here. Renaming isn't needed: the
   build takes the newest file of each type and publishes it under a fixed name
   (`presentation/README.md`). The menu has no image export, so `build_site` draws each
@@ -795,10 +795,10 @@ Scott asked me to make these calls while building Milestone 6; each can be revis
   web version itself: one offline page showing every slide image in order. The site's
   presentation folder is emptied before each copy, so files from an earlier export
   can't linger there (added 2026-11-30, after old September files did).
-- **Also on the front page:** a byline linking to CornerpostLogic.com, Scott's company
+- **Also on the front page:** a byline linking to CornerpostLogic.com, the owner's company
   site, under the header buttons and in the footer.
 - **The portfolio card:** owned by the portfolio project (D41). The card's new
-  "Presentation" button text was given to Scott to pass on, not edited here.
+  "Presentation" button text was given to the owner to pass on, not edited here.
 - **Why:** business audiences want the analysis told as a story, not only notebooks and
   charts. Offering the common formats lets an employer open it however they work.
 

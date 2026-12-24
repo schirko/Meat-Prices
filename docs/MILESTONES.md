@@ -124,7 +124,7 @@ problems before they reach the app (D29, D31).
 
 | Item | Status | What's involved |
 |---|---|---|
-| 7.1 Deploy on the VPS | ✅ | Done another way (D36, D39): the whole project site, including the interactive explorer, is static files served by schirko.com at /scott/meat-prices/ from Scott's VPS (Coolify redeploys on push). No Streamlit service needed. |
+| 7.1 Deploy on the VPS | ✅ | Done another way (D36, D39): the whole project site, including the interactive explorer, is static files served by schirko.com at /scott/meat-prices/ from the owner's VPS (Coolify redeploys on push). No Streamlit service needed. |
 | 7.2 Portfolio polish | ✅ | README summary with the verdict, findings, charts, limits and tests badge; the project site at schirko.com/scott/meat-prices with the explorer, findings guide, notebooks and docs (D35, D36, D39); every page links back to the portfolio; final read-through done |
 | 7.3 Story presentation | ✅ | 14-slide deck with its own charts, downloadable as PDF, PowerPoint, web page and slide images from the project's front page (D43) |
 
@@ -220,9 +220,9 @@ Newest first. One entry per finished item.
     cells only, so the notebooks don't need re-running.
 
 ### 2026-11-16: Standing rule: write only inside scott/meat-prices/ (D41)
-- **Rule (Scott):** this project owns `scott/meat-prices/` and its card screenshot,
+- **Rule (the owner):** this project owns `scott/meat-prices/` and its card screenshot,
   nothing else; `scott/index.html` and `scott/styles.css` belong to the portfolio
-  project. Card changes go to Scott as text.
+  project. Card changes go to the owner as text.
 - **Build script:** no step ever wrote `scott/index.html`, so nothing was removed. The
   build now refuses to run if `SITE_DIR` points anywhere but the `meat-prices` folder
   (or the local `site/` preview).
@@ -237,7 +237,7 @@ Newest first. One entry per finished item.
 ### 2026-11-15: Project complete (Milestone 7)
 - **Done:** item 7.2, the final read-through. The README's data sources now include
   NASS slaughter and the U.S. Drought Monitor. Its project layout includes the findings
-  guide and the site builder, and `app/` is marked as an unused placeholder (D39). Scott
+  guide and the site builder, and `app/` is marked as an unused placeholder (D39). The owner
   approved the portfolio card.
 - **Status:** every milestone is complete except the optional scheduled refresh (6.5),
   which is done by hand for now.
@@ -351,7 +351,7 @@ Newest first. One entry per finished item.
 ### 2026-11-14: README summary and event list approved
 - **Done:** README now opens with the tests badge, a one-page summary, key findings
   and two charts made by `python -m src.readme_charts` (item 7.2, done early).
-  GitHub Actions tests pass (green badge). Scott reviewed and approved all 16
+  GitHub Actions tests pass (green badge). The owner reviewed and approved all 16
   events in `events.csv` as they are (item 3.1 complete).
 - **Next:** item 3.2, notebook `08_events.ipynb`, marking the events on the price charts.
 
@@ -362,11 +362,11 @@ Newest first. One entry per finished item.
 
 ### 2026-11-13: Milestone 6 items 6.1–6.4 complete
 - **Done:** built the refresh pipeline in `src/` and the tests in `tests/`, with the
-  decisions recorded in D31 (Scott asked me to make the calls). An offline refresh from
+  decisions recorded in D31 (the owner asked me to make the calls). An offline refresh from
   the 2026-10-26 raw files reproduced every processed file and the master table exactly.
   All 23 tests pass on the committed data. GitHub Actions workflow added. The VPS refresh
   script is written and will be installed in Milestone 7.
-- **Next:** Scott runs `pytest` and `python -m src.refresh --offline --dry-run` on his
+- **Next:** The owner runs `pytest` and `python -m src.refresh --offline --dry-run` on his
   machine to confirm, pushes, and checks the first GitHub Actions run; then back to the
   event list review (item 3.1).
 
@@ -374,18 +374,18 @@ Newest first. One entry per finished item.
 - **Done:** reviewed what's left to reach a finished project. Added Milestone 6
   (automate and test: shared code in `src/`, one-command refresh, `pytest` data
   tests, GitHub Actions, monthly refresh on the VPS) per D29. Publishing moves
-  to Milestone 7 and targets Scott's VPS instead of Streamlit Community Cloud
+  to Milestone 7 and targets the owner's VPS instead of Streamlit Community Cloud
   (D30), with the app featured on his portfolio site.
-- **Next:** Scott reviews the event list (item 3.1); then item 3.2.
+- **Next:** The owner reviews the event list (item 3.1); then item 3.2.
 
 ### 2026-10-26: Milestone 2 complete; item 3.1 drafted
-- **Done:** notebook 07 run in full on Scott's machine, completing Milestone 2.
+- **Done:** notebook 07 run in full on the owner's machine, completing Milestone 2.
   Drafted `data/processed/events.csv` with 16 sourced events (drought periods,
   plant fire and closures, COVID shutdowns, the JBS cyberattack, feed costs,
   bird flu, Mexican cattle import suspensions, screwworm, the 2025 shutdown) and
   three popular explanations to test (2022 plant fires, Colorado culls,
   cage-free law). Decision D28 records the format and inclusion rules.
-- **Next:** Scott reviews the event list (additions, removals, dates); then
+- **Next:** The owner reviews the event list (additions, removals, dates); then
   item 3.2, overlaying the events on the prices.
 
 ### 2026-10-26: Item 2.2 written
@@ -399,10 +399,10 @@ Newest first. One entry per finished item.
   store's about 64, and the packer's fell about 65. Seasonal swings are small
   (about ±2%). A first monthly test of the drought delay gave no clear signal,
   so yearly values are used instead (explained in the notebook).
-- **Next:** Scott runs notebook 07; then Milestone 3, the event timeline.
+- **Next:** The owner runs notebook 07; then Milestone 3, the event timeline.
 
 ### 2026-10-26: Item 2.1 complete
-- **Done:** notebook 06 run in full on Scott's machine: `master_monthly.csv`
+- **Done:** notebook 06 run in full on the owner's machine: `master_monthly.csv`
   (201 months × 56 columns) and `docs/DATA_DICTIONARY.md` generated, all
   checks as expected (only October 2025 filled; only chicken's ERS January–March
   2026 still empty).
@@ -416,10 +416,10 @@ Newest first. One entry per finished item.
 - **First finding:** in September 2026 dollars, ground beef is up about 15%
   since 2015, while pork chops are down about 23% and chicken breast about 13%:
   beef is the only meat that got more expensive in real terms.
-- **Next:** Scott runs notebook 06; then item 2.2, exploratory charts.
+- **Next:** The owner runs notebook 06; then item 2.2, exploratory charts.
 
 ### 2026-10-26: Milestone 1 complete
-- **Done:** notebooks 04 and 05 run in full on Scott's machine. The drought
+- **Done:** notebooks 04 and 05 run in full on the owner's machine. The drought
   table now starts in January 2010 (stray December 2009 week removed). Every
   data source is downloaded, checked and saved to `data/processed/`:
   `ers_price_spreads_monthly.csv`, `nass_herd_jan1.csv`,
@@ -431,7 +431,7 @@ Newest first. One entry per finished item.
   monthly table.
 
 ### 2026-10-26: Item 1.7, first run reviewed
-- **Done:** notebook 05 ran on Scott's machine: all 15 series returned, each
+- **Done:** notebook 05 ran on the owner's machine: all 15 series returned, each
   complete except October 2025. Added a "price indexes and rebasing" explanation
   (index levels vs. prices, with a worked example from the real data) to the
   notebook and a Key terms section in DATA_SOURCES.md. Findings written in.
@@ -440,7 +440,7 @@ Newest first. One entry per finished item.
   (food at home, +33%) rose *less* than general inflation since 2015. Eating out
   rose 56%. Beef broke away from everything else from 2024, when the herd hit
   its low. Eggs show the baseline effect (D20): −2% since 2015, +37% since 2019.
-- **Next:** Scott re-runs notebooks 04 and 05 so their outputs are saved; then
+- **Next:** The owner re-runs notebooks 04 and 05 so their outputs are saved; then
   Milestone 2.
 
 ### 2026-10-26: Item 1.7 started
@@ -451,11 +451,11 @@ Newest first. One entry per finished item.
   against the rest of the grocery cart and saves
   `cpi_grocery_categories_monthly.csv`. Reordered this log so the newest entry
   is first, as intended.
-- **Next:** Scott runs notebook 05; we fill in the findings together. That
+- **Next:** The owner runs notebook 05; we fill in the findings together. That
   completes Milestone 1.
 
 ### 2026-10-26: Item 1.6, first run reviewed
-- **Done:** notebook 04 ran on Scott's machine: 17 states hold 76.2% of U.S.
+- **Done:** notebook 04 ran on the owner's machine: 17 states hold 76.2% of U.S.
   beef cows (Texas weight 0.19), 878 weeks per area, both data checks 100%.
   Findings written into the notebook. Fix: the first 2010 map starts on
   December 29, 2009, which created a stray 2009 month; now dropped.
@@ -464,11 +464,11 @@ Newest first. One entry per finished item.
   35% on average), each followed by a cow sell-off that ended when the drought
   eased. A new drought in 2026 (about 44% in the spring) has not, so far, been
   followed by more cow slaughter: an open question for item 4.4.
-- **Next:** Scott re-runs notebook 04 (to save its outputs and the corrected
+- **Next:** The owner re-runs notebook 04 (to save its outputs and the corrected
   table); then item 1.7, grocery category CPIs.
 
 ### 2026-10-26: Items 1.4 and 1.5 complete
-- **Done:** notebook 03 run in full on Scott's machine: herd complete for
+- **Done:** notebook 03 run in full on the owner's machine: herd complete for
   2010–2026 (51 rows), slaughter complete for January 2010 to September 2026
   (603 rows), results match the test run. Saved `nass_herd_jan1.csv` and
   `nass_slaughter_monthly.csv`.
@@ -482,7 +482,7 @@ Newest first. One entry per finished item.
   weekly drought statistics (U.S. Drought Monitor), checks them, builds the
   cattle-country measures, charts drought against cow slaughter, and saves two
   processed files. Added the Drought Monitor to the agencies table.
-- **Next:** Scott runs notebook 03 (Part 2) and then notebook 04; we fill in the
+- **Next:** The owner runs notebook 03 (Part 2) and then notebook 04; we fill in the
   findings together.
 
 ### 2026-10-26: Items 1.4 and 1.5, Part 2 written
@@ -497,10 +497,10 @@ Newest first. One entry per finished item.
   was near 40% in 2022–2024, the highest in the data, and replacement heifers
   remain near their low, so no rebuild yet. Caveat: the decline began around
   2018 as the normal cycle turned; the drought accelerated it.
-- **Next:** Scott runs notebook 03 in full; then item 1.6, drought data.
+- **Next:** The owner runs notebook 03 in full; then item 1.6, drought data.
 
 ### 2026-10-26: Item 1.3 complete
-- **Done:** notebook 02 run in full on Scott's machine. All results match the
+- **Done:** notebook 02 run in full on the owner's machine. All results match the
   test run: files agree in the overlap, 10 of 11 checks within 0.1, the pork
   column error confirmed (D23), coverage complete for beef and pork (141
   months), chicken missing Jan–Mar 2026 as expected.
@@ -513,7 +513,7 @@ Newest first. One entry per finished item.
   not three data sources). NASS API key registered and stored in `.env`.
   Notebook 03 Part 1 written: checks row counts, downloads cattle inventory and
   monthly cattle slaughter from 2010 (D24), and lists every series.
-- **Next:** Scott runs notebook 02 Part 2 and notebook 03 Part 1; we choose the
+- **Next:** The owner runs notebook 02 Part 2 and notebook 03 Part 1; we choose the
   herd and cow slaughter series together.
 
 ### 2026-10-26: Item 1.3, Part 2 written
@@ -527,16 +527,16 @@ Newest first. One entry per finished item.
 - **First finding:** beef's farmer share fell from about 52% (2015) to 43%
   (2019), then rose to about 54% (2025), while the packer share shrank to under
   5%. Consistent with scarce cattle (D17).
-- **Next:** Scott runs notebook 02; then item 1.4/1.5, NASS cattle inventory
+- **Next:** The owner runs notebook 02; then item 1.4/1.5, NASS cattle inventory
   and cow slaughter.
 
 ### 2026-10-26: Item 1.3 started
 - **Done:** notebook 02 Part 1 written: downloads four ERS CSV files,
   standardizes their three slightly different layouts, and lists every data item
   with units and date range (D21).
-- **Next:** Scott runs Part 1; we review the inventory together and choose
+- **Next:** The owner runs Part 1; we review the inventory together and choose
   which items to keep, then write Part 2.
-- **Bug found and fixed (from Scott's question about the inventory):** beef
+- **Bug found and fixed (from the owner's question about the inventory):** beef
   retail value appeared to be missing 10 of 24 recent months. The months
   weren't missing: ERS writes values of 1,000 or more with a thousands comma
   (`1,011.3`), which the loader turned into missing values. The loader now
@@ -557,7 +557,7 @@ Newest first. One entry per finished item.
   `01_bls_retail_prices.ipynb` written: downloads six candidate meat series plus
   CPI, saves the raw response, builds a tidy table, checks coverage and charts
   the candidates. Decisions D14 (matplotlib in notebooks) and D15 (pending).
-- **Next:** Scott runs the notebook; together we review the results, fill in
+- **Next:** The owner runs the notebook; together we review the results, fill in
   "What it means", and choose one series per meat (D15).
 
 ### 2026-10-26: Design decisions D12 and D13

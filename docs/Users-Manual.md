@@ -71,3 +71,8 @@ readers who want to check the method.
 | A download doesn't start | Try right-click → Save link as. The files are 1–4 MB. |
 | A notebook page is slow | Notebook pages hold many charts; give them a few seconds. |
 | A number looks wrong | The data sources and every decision are linked under "More"; the notebooks show each calculation. |
+
+## For the owner (updating the site)
+
+Updating the data, the write-ups or the presentation needs a terminal and the project's code:
+see Training-Guide.md, section 3 (Monthly refresh) and section 6 (Upkeep).

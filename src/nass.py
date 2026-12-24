@@ -12,8 +12,17 @@ def get(endpoint, params):
     key = config.api_key("NASS_API_KEY")
     if not key:
         raise RuntimeError("NASS_API_KEY is missing from .env")
-    resp = requests.get(f"{config.NASS_BASE}/{endpoint}/",
-                        params={"key": key, "format": "JSON", **params}, timeout=120)
+    # requests puts the full address in its errors, and Quick Stats takes the key in the
+    # address, so on failure report only the kind of error, raised outside the except block
+    # so the original error (with the address) isn't kept either (security checklist S35).
+    failure = None
+    try:
+        resp = requests.get(f"{config.NASS_BASE}/{endpoint}/",
+                            params={"key": key, "format": "JSON", **params}, timeout=120)
+    except requests.RequestException as exc:
+        failure = type(exc).__name__
+    if failure:
+        raise RuntimeError(f"NASS {endpoint} request failed ({failure}); check the connection and try again")
     if resp.status_code != 200:
         raise RuntimeError(f"NASS {endpoint} failed ({resp.status_code}): {resp.text[:300]}")
     return resp.json()

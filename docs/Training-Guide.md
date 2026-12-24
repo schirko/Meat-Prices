@@ -13,7 +13,7 @@ All commands are for Windows PowerShell in PyCharm's terminal.
 |---|---|
 | Project folder | `B:\Development\Python\meat-prices` (GitHub: `schirko/Meat-Prices`) |
 | Portfolio folder | `B:\Development\Python\Schirko` (the site is built into `scott\meat-prices\`) |
-| Python | 3.14 on Scott's PC (GitHub Actions tests on 3.12) |
+| Python | 3.14 on the owner's PC (GitHub Actions tests on 3.12) |
 | API keys | `.env` in the project folder: `BLS_API_KEY`, `NASS_API_KEY` (free; never committed) |
 | Site folder setting | `SITE_DIR` in `.env` (see `.env.example`) |
 | The presentation | The "Why Does Meat Cost So Much Now?" Claude Slides deck (Share → Export) |
@@ -121,3 +121,18 @@ should name the new month, and the presentation section should show four downloa
   writes only inside `scott\meat-prices\` and its screenshot (D41).
 - Never commit `.env` or paste keys into chat or docs.
 - Before editing a doc Claude changed, use File → Reload All from Disk in PyCharm.
+
+## 6. Upkeep
+
+Recurring jobs. Log each one in the Development Guide's change log.
+
+| How often | Job | How |
+|---|---|---|
+| Monthly, after mid-month | Data refresh (also the live check of every data service: BLS, USDA ERS, USDA NASS, Drought Monitor) | Section 3. A changed or retired service stops the refresh at its checks |
+| Monthly | Dependency and security updates | `python -m pip list --outdated`, update on purpose, run the tests (Enhancements #9 adds pinned versions and `pip-audit`) |
+| Monthly | Backup check | The repo on GitHub matches the PC (`git status`, `git log -1`); keep the old `data\raw\ers_*` folders (D44) |
+| Quarterly | Restore test | Fresh clone and full test run, recorded in Disaster-Recovery.md, Restore tests |
+| Quarterly | Link check | Open the front page, explorer, a notebook, the docs and each download |
+| Yearly | Review | The goals in Project-Brief.md, and what to improve next |
+
+Certificates, the domain and site speed belong to schirko.com (the Schirko project).

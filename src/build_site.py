@@ -13,7 +13,7 @@ What it does:
 5. Copies the exported presentation (presentation/ folder, D43) and builds its
    download buttons. Missing files are skipped; with none, the section is left out.
 
-Where it goes: the folder named by SITE_DIR in .env. On Scott's PC that is the
+Where it goes: the folder named by SITE_DIR in .env. On the owner's PC that is the
 portfolio folder of the Schirko project, B:\\Development\\Python\\Schirko\\scott\\meat-prices,
 which schirko.com serves at /scott/meat-prices/ after a push (Coolify redeploys).
 Without SITE_DIR the site is built into site/ here (ignored by git), for a local look.
@@ -50,7 +50,7 @@ NOTEBOOK_BLURBS = {
     "13": "The verdict: inflation, who gets each beef dollar, and whether supply explains today's price.",
 }
 
-# The story presentation (D43). Scott exports these from the Slides artifact's Share > Export
+# The story presentation (D43). The owner exports these from the Slides artifact's Share > Export
 # menu into presentation/ here; the builder copies whichever exist. file -> (label, note)
 PRESENTATION_DIR = config.PROJECT_ROOT / "presentation"
 PRESENTATION_FILES = {

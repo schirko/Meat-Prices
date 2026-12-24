@@ -74,7 +74,7 @@ government shutdown stopped data collection that month. Most measurements rest o
 12–16 years of data, so their sizes are approximate. Price spreads include costs as
 well as profit.
 
-**Read more:** [findings and methods explained](docs/FINDINGS.md) · [plan and progress](docs/MILESTONES.md) ·
+**Read more:** [findings and methods explained](docs/FINDINGS.md) · [development guide](docs/Beginning-End-Development-Guide.md) · [plan and progress](docs/MILESTONES.md) ·
 [every decision and why](docs/DECISIONS.md) ·
 [data sources](docs/DATA_SOURCES.md) ·
 [column dictionary](docs/DATA_DICTIONARY.md)
@@ -218,4 +218,4 @@ every push. `deploy/monthly_refresh.sh` can run the refresh monthly on a server.
 
 ## Author
 
-Scott Schirkofsky. Built as a data science portfolio project.
+Built by the owner as a data science portfolio project, shown on the owner's employer portfolio at schirko.com/scott.
