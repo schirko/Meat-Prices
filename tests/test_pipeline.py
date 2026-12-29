@@ -3,10 +3,11 @@
 Each test below recreates a real problem we hit by hand in Milestone 1, so it
 can't come back unnoticed.
 """
+
 import numpy as np
 import pandas as pd
 
-from src import checks, config, ers, master
+from src import checks, ers, master
 
 
 def months(n, start="2025-01-01"):
@@ -14,6 +15,7 @@ def months(n, start="2025-01-01"):
 
 
 # ---- Filling gaps (D18) -----------------------------------------------------
+
 
 def test_single_gap_filled_with_neighbor_average():
     df = pd.DataFrame({"x": [1.0, np.nan, 3.0]}, index=months(3))
@@ -37,14 +39,18 @@ def test_gap_at_end_not_filled():
 
 # ---- ERS loading: the thousands-comma bug -----------------------------------
 
+
 def test_ers_values_with_thousands_comma(tmp_path):
     """ERS writes 1,011.3; it must load as 1011.3, not as missing (first notebook 02 run)."""
     csv = tmp_path / "beef_recent.csv"
-    csv.write_text('Year,Period,Period_Number,Data_Item,Value,Units\n'
-                   '2025,October,10,Choice beef retail value,"1,011.3",Cents\n'
-                   '2025,Annual,17,Choice beef retail value,"1,000.0",Cents\n', encoding="utf-8")
+    csv.write_text(
+        "Year,Period,Period_Number,Data_Item,Value,Units\n"
+        '2025,October,10,Choice beef retail value,"1,011.3",Cents\n'
+        '2025,Annual,17,Choice beef retail value,"1,000.0",Cents\n',
+        encoding="utf-8",
+    )
     df = ers.load_file(csv, "beef_recent")
-    assert len(df) == 1                       # annual row dropped
+    assert len(df) == 1  # annual row dropped
     assert df["value"].iloc[0] == 1011.3
 
 
@@ -54,21 +60,26 @@ def test_ers_keeps_months_that_rolled_off_the_recent_file(tmp_path):
     Earlier downloads must fill that month, and the newest download must win on overlap."""
     header = "Year,Month,Month_Number,Data_Item,Value,Units\n"
     item = "Retail prices or values: retail broiler composite"
-    old = tmp_path / "ers_20261026"; old.mkdir()
-    new = tmp_path / "ers_20261124"; new.mkdir()
-    (old / "summary_recent.csv").write_text(header + f"2026,April,4,{item},238.9,Cents\n"
-                                            f"2026,May,5,{item},240.0,Cents\n", encoding="utf-8")
-    (new / "summary_recent.csv").write_text(header + f"2026,May,5,{item},243.9,Cents\n"
-                                            f"2026,October,10,{item},241.8,Cents\n", encoding="utf-8")
+    old = tmp_path / "ers_20261026"
+    old.mkdir()
+    new = tmp_path / "ers_20261124"
+    new.mkdir()
+    (old / "summary_recent.csv").write_text(
+        header + f"2026,April,4,{item},238.9,Cents\n2026,May,5,{item},240.0,Cents\n", encoding="utf-8"
+    )
+    (new / "summary_recent.csv").write_text(
+        header + f"2026,May,5,{item},243.9,Cents\n2026,October,10,{item},241.8,Cents\n", encoding="utf-8"
+    )
     df = ers.load_with_earlier(new, "summary_recent").set_index("date")["value"]
-    assert df[pd.Timestamp("2026-04-01")] == 238.9   # kept from the earlier download
-    assert df[pd.Timestamp("2026-05-01")] == 243.9   # the newest download wins (revision)
+    assert df[pd.Timestamp("2026-04-01")] == 238.9  # kept from the earlier download
+    assert df[pd.Timestamp("2026-05-01")] == 243.9  # the newest download wins (revision)
     assert len(df) == 3
     # Rebuilding the older download doesn't pick up the newer one
     assert len(ers.load_with_earlier(old, "summary_recent")) == 2
 
 
 # ---- The checks catch real problems -----------------------------------------
+
 
 def good_master():
     """A tiny master table that passes the arithmetic and real-price checks."""
@@ -115,8 +126,10 @@ def test_unexpected_gap_caught():
 
 
 def test_known_gap_allowed():
-    m = pd.DataFrame({"ers_chicken_retail": [240.0, np.nan, np.nan, np.nan, 245.0], "filled_columns": ""},
-                     index=months(5, "2025-12-01"))
+    m = pd.DataFrame(
+        {"ers_chicken_retail": [240.0, np.nan, np.nan, np.nan, 245.0], "filled_columns": ""},
+        index=months(5, "2025-12-01"),
+    )
     assert checks.check_gaps(m) == []
 
 

@@ -5,6 +5,7 @@ two places:
 - tests/test_master.py, on the committed data, every time the tests run;
 - src/refresh.py, on freshly built data, before it replaces the current files.
 """
+
 import pandas as pd
 
 from . import config
@@ -14,10 +15,10 @@ MEATS = ["beef", "pork", "chicken"]
 # Sensible ranges: wide enough for real price swings, narrow enough to catch unit errors
 # (e.g. cents read as dollars, or a percent column holding cents as in D23).
 RANGES = {
-    "_price": (0.5, 30.0),            # $ per lb
+    "_price": (0.5, 30.0),  # $ per lb
     "_price_real": (0.5, 30.0),
-    "_pct": (-20.0, 100.0),           # shares can dip slightly below 0 in rare months
-    "ers_": (0.0, 3000.0),            # cents per lb (non-share ERS columns)
+    "_pct": (-20.0, 100.0),  # shares can dip slightly below 0 in rare months
+    "ers_": (0.0, 3000.0),  # cents per lb (non-share ERS columns)
     "herd_": (1_000_000, 200_000_000),
     "slaughter_beef_cows_slaughtered": (50_000, 1_000_000),
     "slaughter_heifers_slaughtered": (50_000, 2_000_000),
@@ -164,8 +165,15 @@ def check_dictionary(m, dictionary_text):
     return problems
 
 
-ALL_CHECKS = [check_months, check_gaps, check_start_dates, check_ranges,
-              check_ers_arithmetic, check_real_prices, check_filled]
+ALL_CHECKS = [
+    check_months,
+    check_gaps,
+    check_start_dates,
+    check_ranges,
+    check_ers_arithmetic,
+    check_real_prices,
+    check_filled,
+]
 
 
 def run_all(master, dictionary_text=None):

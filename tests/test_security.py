@@ -1,4 +1,5 @@
 """Security checks (security checklist v3, docs/Security.md)."""
+
 import pytest
 import requests
 

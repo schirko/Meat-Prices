@@ -1,4 +1,5 @@
 """USDA NASS cattle herd and slaughter (notebook 03; decisions D24, D25)."""
+
 import json
 
 import pandas as pd
@@ -17,8 +18,9 @@ def get(endpoint, params):
     # so the original error (with the address) isn't kept either (security checklist S35).
     failure = None
     try:
-        resp = requests.get(f"{config.NASS_BASE}/{endpoint}/",
-                            params={"key": key, "format": "JSON", **params}, timeout=120)
+        resp = requests.get(
+            f"{config.NASS_BASE}/{endpoint}/", params={"key": key, "format": "JSON", **params}, timeout=120
+        )
     except requests.RequestException as exc:
         failure = type(exc).__name__
     if failure:
@@ -41,8 +43,9 @@ def download(raw_dir):
 
 def _to_frame(rows):
     df = pd.DataFrame(rows)
-    df["value"] = pd.to_numeric(df["Value"].astype(str).str.strip().str.replace(",", "", regex=False),
-                                errors="coerce")   # (D), (NA), (Z) become NaN
+    df["value"] = pd.to_numeric(
+        df["Value"].astype(str).str.strip().str.replace(",", "", regex=False), errors="coerce"
+    )  # (D), (NA), (Z) become NaN
     df["year"] = df["year"].astype(int)
     return df
 
@@ -52,26 +55,28 @@ def build(raw_dir):
     inv = _to_frame(json.loads((raw_dir / "inventory.json").read_text())["data"])
     sl = _to_frame(json.loads((raw_dir / "slaughter.json").read_text())["data"])
 
-    herd_rows = inv[inv["short_desc"].isin(config.HERD_SERIES)
-                    & (inv["reference_period_desc"] == "FIRST OF JAN")
-                    & (inv["domain_desc"] == "TOTAL")]
-    herd = (herd_rows.assign(series=herd_rows["short_desc"].map(config.HERD_SERIES))
-            .pivot_table(index="year", columns="series", values="value", aggfunc="first")
-            [list(config.HERD_SERIES.values())])
+    herd_rows = inv[
+        inv["short_desc"].isin(config.HERD_SERIES)
+        & (inv["reference_period_desc"] == "FIRST OF JAN")
+        & (inv["domain_desc"] == "TOTAL")
+    ]
+    herd = herd_rows.assign(series=herd_rows["short_desc"].map(config.HERD_SERIES)).pivot_table(
+        index="year", columns="series", values="value", aggfunc="first"
+    )[list(config.HERD_SERIES.values())]
     herd.columns.name = None
     herd = herd.reset_index()
     herd.insert(1, "reference_date", herd["year"].astype(str) + "-01-01")
 
     srows = sl[sl["short_desc"].isin(config.SLAUGHTER_SERIES) & (sl["domain_desc"] == "TOTAL")].copy()
-    srows["date"] = pd.to_datetime(dict(
-        year=srows["year"],
-        month=pd.to_datetime(srows["reference_period_desc"], format="%b").dt.month,
-        day=1))
-    slaughter = (srows.assign(series=srows["short_desc"].map(config.SLAUGHTER_SERIES))
-                 .pivot_table(index="date", columns="series", values="value", aggfunc="first")
-                 [list(config.SLAUGHTER_SERIES.values())])
+    srows["date"] = pd.to_datetime(
+        dict(year=srows["year"], month=pd.to_datetime(srows["reference_period_desc"], format="%b").dt.month, day=1)
+    )
+    slaughter = srows.assign(series=srows["short_desc"].map(config.SLAUGHTER_SERIES)).pivot_table(
+        index="date", columns="series", values="value", aggfunc="first"
+    )[list(config.SLAUGHTER_SERIES.values())]
     slaughter.columns.name = None
-    slaughter["heifer_share_pct"] = (slaughter["heifers_slaughtered"]
-                                     / (slaughter["heifers_slaughtered"] + slaughter["steers_slaughtered"]) * 100)
+    slaughter["heifer_share_pct"] = (
+        slaughter["heifers_slaughtered"] / (slaughter["heifers_slaughtered"] + slaughter["steers_slaughtered"]) * 100
+    )
     slaughter["beef_cows_slaughtered_12mo"] = slaughter["beef_cows_slaughtered"].rolling(12).sum()
     return herd, slaughter.rename_axis("date").reset_index()

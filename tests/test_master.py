@@ -3,6 +3,7 @@
 These read only files committed to git, so they need no API keys and run the same
 on the owner's PC, on GitHub Actions, and on the VPS.
 """
+
 import pandas as pd
 import pytest
 
@@ -48,8 +49,20 @@ def test_master_matches_ers_file(master):
 def test_events_file():
     """events.csv follows the D28 format: required fields, valid dates and categories, sources."""
     ev = pd.read_csv(config.PROCESSED_DIR / "events.csv", dtype=str, keep_default_na=False)
-    required = ["event_id", "start_date", "end_date", "date_precision", "event", "category", "meats",
-                "expected_effect", "popular_explanation", "source_name", "source_url", "notes"]
+    required = [
+        "event_id",
+        "start_date",
+        "end_date",
+        "date_precision",
+        "event",
+        "category",
+        "meats",
+        "expected_effect",
+        "popular_explanation",
+        "source_name",
+        "source_url",
+        "notes",
+    ]
     assert list(ev.columns) == required
     assert ev["event_id"].is_unique
     start = pd.to_datetime(ev["start_date"], errors="coerce")
@@ -57,8 +70,15 @@ def test_events_file():
     end = pd.to_datetime(ev["end_date"].replace("", None), errors="coerce")
     assert ((end.isna()) | (end >= start)).all(), "end date before start date"
     assert set(ev["date_precision"]) <= {"day", "month"}
-    assert set(ev["category"]) <= {"weather", "packing_capacity", "trade", "disease",
-                                   "feed_costs", "data", "popular_claim"}
+    assert set(ev["category"]) <= {
+        "weather",
+        "packing_capacity",
+        "trade",
+        "disease",
+        "feed_costs",
+        "data",
+        "popular_claim",
+    }
     assert set(ev["popular_explanation"]) <= {"yes", "no"}
     for meats in ev["meats"]:
         assert set(meats.split(";")) <= {"beef", "pork", "chicken"}, meats

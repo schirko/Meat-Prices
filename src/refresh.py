@@ -14,6 +14,7 @@ How it stays safe:
    data dictionary rewritten. Otherwise the current files are left untouched.
 5. A short report is written to data/processed/REFRESH_REPORT.md either way.
 """
+
 import argparse
 import json
 import shutil
@@ -21,8 +22,6 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
-
-import pandas as pd
 
 from . import bls, checks, config, drought, ers, master, nass
 
@@ -83,10 +82,13 @@ def build_all(out_dir, log):
 
     table, base_month = master.build(prices, spreads, herd, slaughter, drought_monthly, cpi_cats)
     table.reset_index().to_csv(out_dir / "master_monthly.csv", index=False, float_format="%.4f")
-    master.write_dictionary(table, base_month, cpi_cats["category"].unique(),
-                            out_dir / "DATA_DICTIONARY.md", "`python -m src.refresh`")
-    log(f"Built master table: {len(table)} months x {table.shape[1]} columns, "
-        f"{table.index.min():%Y-%m} to {table.index.max():%Y-%m}")
+    master.write_dictionary(
+        table, base_month, cpi_cats["category"].unique(), out_dir / "DATA_DICTIONARY.md", "`python -m src.refresh`"
+    )
+    log(
+        f"Built master table: {len(table)} months x {table.shape[1]} columns, "
+        f"{table.index.min():%Y-%m} to {table.index.max():%Y-%m}"
+    )
     return table, base_month, sources
 
 
@@ -96,8 +98,9 @@ def compare_with_current(new):
     if not path.exists():
         return ["No current master table to compare with."]
     old = checks.load_master(path)
-    lines = [f"Months: {len(old)} before, {len(new)} now "
-             f"(latest month {old.index.max():%Y-%m} -> {new.index.max():%Y-%m})."]
+    lines = [
+        f"Months: {len(old)} before, {len(new)} now (latest month {old.index.max():%Y-%m} -> {new.index.max():%Y-%m})."
+    ]
     added = [c for c in new.columns if c not in old.columns]
     removed = [c for c in old.columns if c not in new.columns]
     if added:
@@ -110,7 +113,7 @@ def compare_with_current(new):
     for col in new.columns.intersection(old.columns).drop("filled_columns"):
         a, b = old.loc[shared, col], new.loc[shared, col]
         if col.endswith("_price_real") or col.endswith("_2015eq100"):
-            continue   # these move whenever the base month moves; not a revision
+            continue  # these move whenever the base month moves; not a revision
         rel = ((b - a).abs() / a.abs().clip(lower=1e-9)).dropna()
         if (rel > 0.005).any():
             revised.append(f"{col} ({int((rel > 0.005).sum())} months)")
@@ -124,7 +127,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="build and check, but don't replace current files")
     args = parser.parse_args(argv)
 
-    report = [f"# Refresh report", "", f"Run: {datetime.now():%Y-%m-%d %H:%M}", ""]
+    report = ["# Refresh report", "", f"Run: {datetime.now():%Y-%m-%d %H:%M}", ""]
 
     def log(msg):
         print(msg)
@@ -154,9 +157,14 @@ def main(argv=None):
                 for name in PROCESSED_FILES:
                     shutil.copy2(tmp / name, config.PROCESSED_DIR / name)
                 shutil.copy2(tmp / "DATA_DICTIONARY.md", config.DOCS_DIR / "DATA_DICTIONARY.md")
-                status, code = (f"Published: data/processed/ and docs/DATA_DICTIONARY.md updated "
-                                f"(real prices in {base_month:%B %Y} dollars)."), 0
-    except Exception as exc:   # report the failure instead of a bare traceback
+                status, code = (
+                    (
+                        f"Published: data/processed/ and docs/DATA_DICTIONARY.md updated "
+                        f"(real prices in {base_month:%B %Y} dollars)."
+                    ),
+                    0,
+                )
+    except Exception as exc:  # report the failure instead of a bare traceback
         status, code = f"FAILED before checks: {type(exc).__name__}: {exc}", 2
 
     report += ["", "## Result", "", status, ""]

@@ -1,4 +1,5 @@
 """USDA ERS meat price spreads (notebook 02; decisions D21-D23, D44)."""
+
 import pandas as pd
 import requests
 
@@ -21,7 +22,7 @@ def load_file(path, source_name):
     df.columns = [col.strip() for col in df.columns]
     month_col = next(col for col in ["Month-number", "Month_Number", "Period_Number"] if col in df.columns)
     df["month_num"] = pd.to_numeric(df[month_col], errors="coerce")
-    df = df[df["month_num"].between(1, 12)].copy()   # drop quarters (13-16) and annual (17)
+    df = df[df["month_num"].between(1, 12)].copy()  # drop quarters (13-16) and annual (17)
     df["date"] = pd.to_datetime(dict(year=df["Year"].astype(int), month=df["month_num"].astype(int), day=1))
     # Values of 1,000 or more have a thousands comma ("1,011.3")
     df["value"] = pd.to_numeric(df["Value"].astype(str).str.replace(",", "", regex=False), errors="coerce")
@@ -39,9 +40,12 @@ def load_with_earlier(raw_dir, name):
     the copies kept from earlier ers_YYYYMMDD downloads keeps those months. Where the
     downloads overlap, the newest one wins, so USDA revisions still come through.
     Only downloads up to raw_dir are used, so rebuilding an old download stays the same."""
-    dirs = sorted(d for d in raw_dir.parent.glob("ers_*")
-                  if d.is_dir() and d.name <= raw_dir.name and (d / f"{name}.csv").exists())
-    frames = [load_file(d / f"{name}.csv", name) for d in dirs]   # oldest first
+    dirs = sorted(
+        d
+        for d in raw_dir.parent.glob("ers_*")
+        if d.is_dir() and d.name <= raw_dir.name and (d / f"{name}.csv").exists()
+    )
+    frames = [load_file(d / f"{name}.csv", name) for d in dirs]  # oldest first
     combined = pd.concat(frames, ignore_index=True)
     return combined.drop_duplicates(subset=["date", "data_item"], keep="last").reset_index(drop=True)
 
@@ -64,8 +68,10 @@ def build(raw_dir):
             h = pd.concat([h[~h.index.isin(r.index)], r])
         pieces.append(h.assign(meat=meat, measure=measure))
     # Chicken's recent wholesale value = retail - published spread (D22)
-    derived = (pick("summary_recent", config.ERS_CHICKEN_RECENT_RETAIL)
-               - pick("summary_recent", config.ERS_CHICKEN_RECENT_SPREAD)).dropna()
+    derived = (
+        pick("summary_recent", config.ERS_CHICKEN_RECENT_RETAIL)
+        - pick("summary_recent", config.ERS_CHICKEN_RECENT_SPREAD)
+    ).dropna()
     pieces.append(derived.to_frame("value").assign(meat="Chicken", measure="wholesale"))
     values = pd.concat(pieces).rename_axis("date").reset_index()
 
@@ -87,8 +93,10 @@ def build(raw_dir):
     spreads = pd.DataFrame(calc)
     spreads.columns = pd.MultiIndex.from_tuples(spreads.columns, names=["meat", "measure"])
 
-    out = (spreads.melt(ignore_index=False).dropna(subset=["value"]).reset_index()
-           .sort_values(["meat", "measure", "date"]))
-    out["units"] = out["measure"].map(lambda m: "percent of retail value" if m.endswith("_pct")
-                                      else "cents per pound of retail equivalent")
+    out = (
+        spreads.melt(ignore_index=False).dropna(subset=["value"]).reset_index().sort_values(["meat", "measure", "date"])
+    )
+    out["units"] = out["measure"].map(
+        lambda m: "percent of retail value" if m.endswith("_pct") else "cents per pound of retail equivalent"
+    )
     return out.reset_index(drop=True)

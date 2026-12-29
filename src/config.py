@@ -3,6 +3,7 @@
 Every choice here is documented in docs/DECISIONS.md; the decision number is
 given next to each setting.
 """
+
 import os
 from datetime import date
 from pathlib import Path
@@ -27,16 +28,21 @@ def today_stamp():
 
 
 # ---- Time ranges -----------------------------------------------------------
-PRICE_START_YEAR = 2015   # D3: prices, ERS spreads and grocery CPIs
-HERD_START_YEAR = 2010    # D24: herd, slaughter and drought
+PRICE_START_YEAR = 2015  # D3: prices, ERS spreads and grocery CPIs
+HERD_START_YEAR = 2010  # D24: herd, slaughter and drought
 
 # ---- BLS (items 1.1, 1.2, 1.7) --------------------------------------------
 BLS_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
 # Notebook 01 candidates, kept so the raw download matches the notebook (D15)
 BLS_PRICE_CANDIDATES = [
-    "APU0000703112", "APU0000FD3101", "APU0000704211", "APU0000704212",
-    "APU0000706111", "APU0000FF1101", "CUUR0000SA0",
+    "APU0000703112",
+    "APU0000FD3101",
+    "APU0000704211",
+    "APU0000704212",
+    "APU0000706111",
+    "APU0000FF1101",
+    "CUUR0000SA0",
 ]
 # D15: the chosen series and their column names in the master table
 BLS_CHOSEN = {
@@ -47,21 +53,21 @@ BLS_CHOSEN = {
 }
 # Item 1.7 (D19): grocery categories, (group, category)
 CPI_CATEGORIES = {
-    "CUUR0000SA0":     ("Overall",          "All items"),
-    "CUUR0000SAF11":   ("Overall",          "Food at home"),
-    "CUUR0000SEFV":    ("Overall",          "Food away from home"),
-    "CUUR0000SAF111":  ("Grocery category", "Cereals and bakery"),
-    "CUUR0000SAF112":  ("Grocery category", "Meats, poultry, fish and eggs"),
-    "CUUR0000SEFJ":    ("Grocery category", "Dairy"),
-    "CUUR0000SAF113":  ("Grocery category", "Fruits and vegetables"),
+    "CUUR0000SA0": ("Overall", "All items"),
+    "CUUR0000SAF11": ("Overall", "Food at home"),
+    "CUUR0000SEFV": ("Overall", "Food away from home"),
+    "CUUR0000SAF111": ("Grocery category", "Cereals and bakery"),
+    "CUUR0000SAF112": ("Grocery category", "Meats, poultry, fish and eggs"),
+    "CUUR0000SEFJ": ("Grocery category", "Dairy"),
+    "CUUR0000SAF113": ("Grocery category", "Fruits and vegetables"),
     "CUUR0000SAF1131": ("Grocery category", "Fresh fruits and vegetables"),
-    "CUUR0000SEFM":    ("Grocery category", "Processed fruits and vegetables"),
-    "CUUR0000SAF114":  ("Grocery category", "Nonalcoholic beverages"),
-    "CUUR0000SAF115":  ("Grocery category", "Other food at home (packaged)"),
-    "CUUR0000SEFC":    ("Protein detail",   "Beef and veal"),
-    "CUUR0000SEFD":    ("Protein detail",   "Pork"),
-    "CUUR0000SEFF":    ("Protein detail",   "Poultry"),
-    "CUUR0000SEFH":    ("Protein detail",   "Eggs"),
+    "CUUR0000SEFM": ("Grocery category", "Processed fruits and vegetables"),
+    "CUUR0000SAF114": ("Grocery category", "Nonalcoholic beverages"),
+    "CUUR0000SAF115": ("Grocery category", "Other food at home (packaged)"),
+    "CUUR0000SEFC": ("Protein detail", "Beef and veal"),
+    "CUUR0000SEFD": ("Protein detail", "Pork"),
+    "CUUR0000SEFF": ("Protein detail", "Poultry"),
+    "CUUR0000SEFH": ("Protein detail", "Eggs"),
 }
 
 # ---- USDA ERS (item 1.3, D21-D23) -----------------------------------------
@@ -73,14 +79,20 @@ ERS_FILES = {
 }
 # (meat, measure, historical name, recent file, recent name)
 ERS_ITEM_MAP = [
-    ("Beef",    "retail",    "Choice beef retail value",     "beef_recent",    "Choice beef retail value"),
-    ("Beef",    "wholesale", "Choice beef wholesale value",  "beef_recent",    "Choice beef wholesale value"),
-    ("Beef",    "net_farm",  "Choice beef net farm value",   "beef_recent",    "Choice beef net farm value"),
-    ("Pork",    "retail",    "Pork retail value",            "pork_recent",    "Pork retail value"),
-    ("Pork",    "wholesale", "Pork wholesale value",         "pork_recent",    "Pork wholesale value"),
-    ("Pork",    "net_farm",  "Pork net farm value",          "pork_recent",    "Pork net farm value"),
-    ("Chicken", "retail",    "Retail broiler composite",     "summary_recent", "Retail prices or values: retail broiler composite"),
-    ("Chicken", "wholesale", "Wholesale broiler composite",  None,             None),
+    ("Beef", "retail", "Choice beef retail value", "beef_recent", "Choice beef retail value"),
+    ("Beef", "wholesale", "Choice beef wholesale value", "beef_recent", "Choice beef wholesale value"),
+    ("Beef", "net_farm", "Choice beef net farm value", "beef_recent", "Choice beef net farm value"),
+    ("Pork", "retail", "Pork retail value", "pork_recent", "Pork retail value"),
+    ("Pork", "wholesale", "Pork wholesale value", "pork_recent", "Pork wholesale value"),
+    ("Pork", "net_farm", "Pork net farm value", "pork_recent", "Pork net farm value"),
+    (
+        "Chicken",
+        "retail",
+        "Retail broiler composite",
+        "summary_recent",
+        "Retail prices or values: retail broiler composite",
+    ),
+    ("Chicken", "wholesale", "Wholesale broiler composite", None, None),
 ]
 ERS_CHICKEN_RECENT_RETAIL = "Retail prices or values: retail broiler composite"
 ERS_CHICKEN_RECENT_SPREAD = "Price spread: wholesale-retail broiler spread"
@@ -90,13 +102,18 @@ NASS_BASE = "https://quickstats.nass.usda.gov/api"
 NASS_ROW_LIMIT = 50_000
 NASS_QUERIES = {
     "inventory": {
-        "commodity_desc": "CATTLE", "statisticcat_desc": "INVENTORY",
-        "agg_level_desc": "NATIONAL", "source_desc": "SURVEY",
+        "commodity_desc": "CATTLE",
+        "statisticcat_desc": "INVENTORY",
+        "agg_level_desc": "NATIONAL",
+        "source_desc": "SURVEY",
         "year__GE": str(HERD_START_YEAR),
     },
     "slaughter": {
-        "commodity_desc": "CATTLE", "statisticcat_desc": "SLAUGHTERED",
-        "agg_level_desc": "NATIONAL", "source_desc": "SURVEY", "freq_desc": "MONTHLY",
+        "commodity_desc": "CATTLE",
+        "statisticcat_desc": "SLAUGHTERED",
+        "agg_level_desc": "NATIONAL",
+        "source_desc": "SURVEY",
+        "freq_desc": "MONTHLY",
         "year__GE": str(HERD_START_YEAR),
     },
 }
@@ -114,10 +131,10 @@ SLAUGHTER_SERIES = {
 # ---- U.S. Drought Monitor (item 1.6, D26) ---------------------------------
 USDM_BASE = "https://usdmdataservices.unl.edu/api"
 DROUGHT_WEIGHT_YEAR = 2019
-DROUGHT_COVERAGE_TARGET = 75   # percent of U.S. beef cows
+DROUGHT_COVERAGE_TARGET = 75  # percent of U.S. beef cows
 
 # ---- Master table (D18, D27) ----------------------------------------------
-MAX_FILL_GAP = 2   # months; longer gaps stay empty
+MAX_FILL_GAP = 2  # months; longer gaps stay empty
 
 # Gaps we know about and accept. Any other gap inside a column's range fails
 # the checks. If ERS later fills a known gap, nothing fails.
