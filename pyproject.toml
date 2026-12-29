@@ -1,0 +1,26 @@
+# Meat Price Explorer. This file holds tool settings only; the project isn't installed as a package.
+
+# Coding baseline (IntelliDec Desk, Coding-Baseline.md, item 3): one Ruff rule set and formatter.
+[tool.ruff]
+line-length = 120
+target-version = "py314"          # the Python version the project runs on (.venv: 3.14)
+
+[tool.ruff.lint]
+select = ["F", "E722", "B", "BLE", "S", "PERF", "SIM", "C4", "UP", "RET", "PIE", "I", "T20", "ERA", "NPY"]
+ignore = ["S101"]                 # assert in tests is how pytest works
+unfixable = ["ERA001"]            # never delete a comment automatically
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S", "T20", "ERA"]   # exploratory work: print and scratch code are normal
+"scripts/**" = ["T20"]                 # command-line scripts report with print
+"analysis/**" = ["T20"]
+"tests/**" = ["T20"]
+"baseline/**" = ["T20", "S603"]        # the baseline's own scripts report with print and run pytest
+# Project rule (accepted by the baseline when given a reason): src/refresh.py, src/build_site.py and the
+# chart scripts are this project's command-line commands (python -m src.<name>) and report progress with
+# print, the same as scripts/ in other projects.
+"src/**" = ["T20"]
+
+[tool.intellidec.baseline]
+no_rerun = [                           # notebooks the monthly re-run skips, each with its reason
+]

@@ -1,23 +1,27 @@
+# Pinned to the versions in the owner's .venv on 2026-12-29 (coding baseline item 4; Enhancements #9, #18).
+# Update on purpose: change a version, run the tests, then run pip-audit (Training-Guide.md, Upkeep).
+# Development tools (Ruff, pre-commit, pip-audit) are in requirements-dev.txt.
+
 # Data
-pandas
-requests
-python-dotenv
-openpyxl
+pandas==3.1.1
+requests==2.34.2
+python-dotenv==1.2.4
+openpyxl==3.1.5
 
 # Notebooks and charts
-jupyter
-plotly
-matplotlib
+jupyter==1.1.1
+plotly==7.1.0
+matplotlib==3.11.2
 
 # Analysis (Milestone 4)
-statsmodels
+statsmodels==0.15.0
 # ruptures removed: no prebuilt Windows package for Python 3.14 (see docs/DECISIONS.md, D16)
 
-# App (Milestone 5)
-streamlit
+# App (Milestone 5) -- unused since D39; removal is Enhancements #6
+streamlit==1.67.0
 
 # Site: slide images from the presentation PDF (D43)
-pymupdf
+pymupdf==2.1
 
 # Tests (Milestone 6)
-pytest
+pytest==9.2.0

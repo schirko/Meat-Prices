@@ -129,7 +129,8 @@ Recurring jobs. Log each one in the Development Guide's change log.
 | How often | Job | How |
 |---|---|---|
 | Monthly, after mid-month | Data refresh (also the live check of every data service: BLS, USDA ERS, USDA NASS, Drought Monitor) | Section 3. A changed or retired service stops the refresh at its checks |
-| Monthly | Dependency and security updates | `python -m pip list --outdated`, update on purpose, run the tests (Enhancements #9 adds pinned versions and `pip-audit`) |
+| Monthly | Coding baseline routine: security check of the packages and a re-run of every notebook | `python -m pip_audit -r requirements.txt`, then `python baseline\rerun_notebooks.py` (runs each notebook in a temporary folder; the saved notebooks aren't changed). Each problem becomes a task |
+| Monthly | Dependency updates | `python -m pip list --outdated`; change a version in `requirements.txt` on purpose, reinstall, run the tests and pip-audit |
 | Monthly | Backup check | The repo on GitHub matches the PC (`git status`, `git log -1`); keep the old `data\raw\ers_*` folders (D44) |
 | Quarterly | Restore test | Fresh clone and full test run, recorded in Disaster-Recovery.md, Restore tests |
 | Quarterly | Link check | Open the front page, explorer, a notebook, the docs and each download |

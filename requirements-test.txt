@@ -1,6 +1,6 @@
 # Just what the tests and the refresh pipeline need (used by GitHub Actions and the VPS).
-# The full development setup is in requirements.txt.
-pandas
-requests
-python-dotenv
-pytest
+# The full development setup is in requirements.txt. Pinned to the same versions (2026-12-29).
+pandas==3.1.1
+requests==2.34.2
+python-dotenv==1.2.4
+pytest==9.2.0

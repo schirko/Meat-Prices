@@ -1,0 +1,9 @@
+# Development tools for the coding baseline (IntelliDec Desk, Coding-Baseline.md, item 4).
+# Not needed to run the refresh or build the site. Versions current at adoption (2026-12-29).
+ruff==0.17.8
+pre-commit==4.7.0
+pip-audit==2.10.1
+pytest==9.2.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
