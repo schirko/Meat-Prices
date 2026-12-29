@@ -4,6 +4,7 @@
 # The local hooks call the project's own .venv Python by path, so they work the same from a terminal and from
 # PyCharm's commit window. A project whose environment isn't .venv changes those three paths.
 default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]            # commit checks at commit only; the push runs just the tests
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.8                    # pinned; the same Ruff as requirements-dev.txt
