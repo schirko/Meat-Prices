@@ -65,6 +65,7 @@ master table ──> src/presentation_charts.py ──> deck charts ──> Clau
 | What's left to do | `Enhancements-and-Bugs.md` |
 | The findings in plain language | `FINDINGS.md` |
 | Every data column | `DATA_DICTIONARY.md` |
+| How the code is built, its business rules and their tests | `Technical-Design.md` |
 
 ## Rules for working on this project
 

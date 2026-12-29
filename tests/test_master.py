@@ -1,7 +1,7 @@
 """Checks on the committed data (D29). Run with:  pytest
 
 These read only files committed to git, so they need no API keys and run the same
-on Scott's computer, on GitHub Actions, and on the VPS.
+on the owner's PC, on GitHub Actions, and on the VPS.
 """
 import pandas as pd
 import pytest
