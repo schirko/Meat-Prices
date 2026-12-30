@@ -126,7 +126,27 @@ def summary_numbers(m):
     farmer = m["ers_beef_farmer_share_pct"].groupby(m.index.year).mean()
     out["rancher share of beef dollar, 2019 (%)"] = round(farmer.loc[2019])
     out[f"rancher share of beef dollar, {base.year - 1} (%)"] = round(farmer.loc[base.year - 1])
+    # Who got beef's rise since 2019, in latest-month dollars per pound (notebook 13's method, D37/D38).
+    parts = beef_parts_by_stage(m)
+    rise = parts.loc[base.year] - parts.loc[2019]
+    out["rancher part of beef's real rise since 2019 (%)"] = round(rise["rancher"] / rise.sum() * 100)
+    out["packer part of a pound of beef, 2019 ($)"] = round(parts.loc[2019, "packer"], 2)
+    out[f"packer part of a pound of beef, {base.year} ($)"] = round(parts.loc[base.year, "packer"], 2)
     return out
+
+
+def beef_parts_by_stage(m):
+    """Yearly average of each stage's part of a pound of beef, in latest-month dollars (notebook 13, cell 9).
+
+    ERS values are in cents at the time; each month is moved to the latest month's dollars with the CPI,
+    the same way as the *_real price columns (D27)."""
+    base = m["cpi_all_items"].last_valid_index()
+    to_today = m.loc[base, "cpi_all_items"] / m["cpi_all_items"]
+    cols = {"rancher": "net_farm", "packer": "spread_farm_to_wholesale", "store": "spread_wholesale_to_retail"}
+    by_year = {
+        stage: (m[f"ers_beef_{col}"] * to_today / 100).groupby(m.index.year).mean() for stage, col in cols.items()
+    }
+    return pd.DataFrame(by_year)
 
 
 def main():

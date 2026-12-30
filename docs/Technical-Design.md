@@ -1,7 +1,7 @@
 # Technical Design: Meat Price Explorer
 
-- **Last updated:** 2026-12-28
-- **Matches code at:** `7216ad5` (2026-12-23), plus the docstring fix in `tests/test_master.py` made with this document
+- **Last updated:** 2026-12-29
+- **Matches code at:** `00e360c` (2026-12-29), plus the Enhancements #17 tests and front-page fix committed with this update
 - **Template version:** 4
 
 ## 1. Overview
@@ -120,15 +120,15 @@ this one, so there is no Interface Contract.
 | BR-8 | Every column is in the data dictionary, and the dictionary lists nothing extra | `checks.check_dictionary` | `test_every_column_documented`, `test_undocumented_column_caught` |
 | BR-9 | ERS months that roll off the "recent" file are kept from earlier downloads; the newest download wins where they overlap (D44) | `src/ers.py:load_with_earlier` | `test_ers_keeps_months_that_rolled_off_the_recent_file` |
 | BR-10 | ERS values with thousands commas are read as numbers | `src/ers.py:load_file` | `test_ers_values_with_thousands_comma` |
-| BR-11 | The refresh publishes only when every check passes; otherwise the current files stay unchanged (D31) | `src/refresh.py:main` | none yet (Enhancements #17) |
-| BR-12 | Drought is weighted by beef cows: the states holding 75% of U.S. beef cows in 2019, with fixed weights (D26) | `src/drought.py:state_weights`, `config.DROUGHT_*` | none yet (Enhancements #17) |
+| BR-11 | The refresh publishes only when every check passes; otherwise the current files stay unchanged (D31) | `src/refresh.py:main` | `test_refresh_does_not_publish_when_a_check_fails`, `test_refresh_does_not_publish_when_the_build_fails`, `test_refresh_dry_run_does_not_publish`, `test_refresh_publishes_when_every_check_passes` |
+| BR-12 | Drought is weighted by beef cows: the states holding 75% of U.S. beef cows in 2019, with fixed weights (D26) | `src/drought.py:state_weights`, `config.DROUGHT_*` | `test_drought_weights_keep_the_states_holding_75_percent_of_beef_cows`, `test_drought_weights_use_the_fixed_2019_weights_and_75_percent_target` |
 | BR-13 | Events follow the D28 format: required fields, valid dates and categories, sources | `data/processed/events.csv` | `test_events_file` |
 | BR-14 | An event "moved" a price only if its change beats ordinary months (D34) | `notebooks/11_event_tests.ipynb` | none yet (Enhancements #17) |
 | BR-15 | The verdict uses the "justified" test defined before the numbers were read (D38) | `notebooks/13_verdict.ipynb` | none yet (Enhancements #17) |
 | BR-16 | API keys never appear in error messages | `src/nass.py:get` | `test_nass_errors_never_show_the_api_key` |
-| BR-17 | Numbers on the front page are filled from the master table at build time, not typed | `src/build_site.py:main`, `readme_charts.summary_numbers` | none yet: the build fills them, but no test pins them (Enhancements #17). The README numbers are still typed (Enhancements #7); the deck's numbers are typed into the slides (Enhancements #20) |
+| BR-17 | Numbers on the front page are filled from the master table at build time, not typed | `src/build_site.py:main`, `readme_charts.summary_numbers`, `readme_charts.beef_parts_by_stage` | `test_front_page_has_no_typed_numbers_beyond_the_known_list`, `test_front_page_money_figures_match_notebook_13`, `test_front_page_headline_numbers_follow_the_data`. Five analysis figures from notebooks 11–13 are still typed and listed in the test; they move with BR-14 and BR-15 (Enhancements #17). The README numbers are typed (Enhancements #7); the deck's are typed into the slides (Enhancements #20) |
 
-12 of the 17 rules have a test.
+15 of the 17 rules have a test; BR-14 and BR-15 are left (Enhancements #17).
 
 ## 6. Key design decisions
 
@@ -145,9 +145,9 @@ The full record is `DECISIONS.md` (D1–D45). The Development Guide's Decisions 
 
 ## 7. Quality
 
-- **Tests:** `pytest` runs 25 tests: 11 checks on the committed master table and events file, 13 unit
-  tests of the pipeline and checks, and 1 security test. All 25 passed on a fresh clone in Claude's
-  workspace on 2026-12-22 and on the owner's PC after the November refresh. GitHub Actions runs them on
+- **Tests:** `pytest` runs 34 tests: 11 checks on the committed master table and events file, 13 unit
+  tests of the pipeline and checks, 1 security test, and 9 business-rule tests (`tests/test_rules.py`).
+  All 34 passed in Claude's workspace on 2026-12-29 (the push hook runs them on the owner's PC too). GitHub Actions runs them on
   every push. They read only committed files, so they need no keys or downloads.
 - **Performance and limits:** a full online refresh takes a few minutes, mostly waiting on the services
   (not timed). The NASS API returns at most 50,000 rows per call (`config.NASS_ROW_LIMIT`). The site build
@@ -164,7 +164,7 @@ The full record is `DECISIONS.md` (D1–D45). The Development Guide's Decisions 
 
 ### Known gaps
 
-- Five business rules have no test: BR-11, 12, 14, 15 and 17 (Enhancements #17).
+- Two business rules have no test: BR-14 and BR-15, whose calculations live only in notebooks 11 and 13 (Enhancements #17).
 - Package versions aren't pinned and haven't been audited (Enhancements #9, #18).
 - No pre-commit hooks yet: Ruff, gitleaks and the notebook check (Enhancements #18).
 - Some outside scripts on the notebook pages load without integrity checks (Enhancements #10), and the

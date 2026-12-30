@@ -666,6 +666,9 @@ def main():
         "rancher_2019": n["rancher share of beef dollar, 2019 (%)"],
         "rancher_latest": n[f"rancher share of beef dollar, {base.year - 1} (%)"],
         "rancher_year": base.year - 1,
+        "rancher_rise": n["rancher part of beef's real rise since 2019 (%)"],
+        "packer_2019": f"{n['packer part of a pound of beef, 2019 ($)']:.2f}",
+        "packer_latest": f"{n[f'packer part of a pound of beef, {base.year} ($)']:.2f}",
         "notebooks": notebook_list_html(paths),
         "built": date.today().strftime("%B %d, %Y").replace(" 0", " "),  # no %-d: it fails on Windows
         "backbar_head": BACKBAR_HEAD,
