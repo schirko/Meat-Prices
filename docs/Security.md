@@ -183,14 +183,14 @@ model or AI service, and no model is trained.
 | S50 | AI supply chain | AI | Doesn't apply | No models or AI components | |
 | S51 | Training and retrieval data can be trusted (poisoning) | AI | Doesn't apply | No training or retrieval | |
 | S52 | Hidden context is assumed public | AI | Doesn't apply | No prompts or tool descriptions | |
-| S53 | Local servers aren't exposed | AI, Local | Not yet | Jupyter runs on the owner's PC (notebooks are run in PyCharm and with nbconvert); the listening-port check hasn't been run yet | #12 |
+| S53 | Local servers aren't exposed | AI, Local | Done | This project starts no server of its own: notebooks run in PyCharm, whose Jupyter server is a PC tool (Shared, PC); `build_site` exports saved notebooks without starting one; the baseline's notebook re-run uses a local kernel only. Listening-port check run by the owner 2026-12-30 with a notebook open in PyCharm: every Jupyter/Python line for this project listens on 127.0.0.1 only. The check also showed one Python program from outside this project listening on the network; it was reported to the owner for the PC's own record (S47) | |
 
 ### I. Code, repository and the PC
 
 | ID | Check | Applies to | Status | Evidence | Task |
 |---|---|---|---|---|---|
 | S45 | Before each push | All | Done | See Checklist before each push (secret-pattern line added 2026-12-22) | |
-| S46 | Repository settings | All | Partly | Public on purpose: the code is shown to employers (D36). GitHub runs secret scanning on public repositories; the whole history was also scanned 2026-12-23 (see S35). Dependabot alerts not yet confirmed | #11 |
+| S46 | Repository settings | All | Done | Public on purpose: the code is shown to employers (D36). Dependabot alerts turned on by the owner 2026-12-30 (Settings → Advanced Security). GitHub runs secret scanning on public repositories; the whole history was also scanned 2026-12-23 (see S35), and gitleaks now checks every commit (coding baseline, 2026-12-29). No deploy keys or tokens: the owner pushes with his own sign-in | |
 | S47 | The PC | All (Shared) | Shared | Recorded once for the PC in IntelliDec Desk's Security.md | |
 
 <!-- SECURITY CHECKLIST SECTION: to this line -->
