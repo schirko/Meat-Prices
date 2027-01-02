@@ -1,8 +1,8 @@
 # Technical Design: Meat Price Explorer
 
-- **Last updated:** 2026-12-29
+- **Last updated:** 2027-01-01
 - **Matches code at:** `00e360c` (2026-12-29), plus the Enhancements #17 tests and front-page fix committed with this update
-- **Template version:** 4
+- **Template version:** 5
 
 ## 1. Overview
 
@@ -134,7 +134,7 @@ this one, so there is no Interface Contract.
 
 The full record is `DECISIONS.md` (D1–D45). The Development Guide's Decisions table holds the summary.
 
-| Decision | Why, in one line | Decisions table row | Learning Guide (if any) |
+| Decision | Why, in one line | Decisions table row (date), and `DECISIONS.md`, the project's full decision log | Learning Guide (if any) |
 |---|---|---|---|
 | Free official data only (D4) | Anyone can check every number | 2026-10-26 | The decisions that shape everything |
 | Prices both at the time and after inflation (D5, D27) | Separates "meat got dearer" from "everything did" | 2026-10-26 | The decisions that shape everything |

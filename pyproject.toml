@@ -3,7 +3,7 @@
 # Coding baseline (IntelliDec Desk, Coding-Baseline.md, item 3): one Ruff rule set and formatter.
 [tool.ruff]
 line-length = 120
-target-version = "py314"          # the Python version the project runs on (.venv: 3.14)
+target-version = "py312"          # the OLDEST Python the code must run on: GitHub Actions tests on 3.12 (the .venv is 3.14)
 
 [tool.ruff.lint]
 select = ["F", "E722", "B", "BLE", "S", "PERF", "SIM", "C4", "UP", "RET", "PIE", "I", "T20", "ERA", "NPY"]

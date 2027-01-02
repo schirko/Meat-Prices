@@ -59,7 +59,7 @@ which check failed. The last good data stays published. Fix the download code in
 | Spam or bot traffic | Nothing to fill in or post on these pages; rate limits are schirko.com's | The Schirko project |
 
 The domain, DNS records, certificates and Coolify app for schirko.com are recorded in the Schirko
-project's own Disaster-Recovery.md; the server in Shared-Infrastructure-Recovery.md.
+project's own runbook, `B:\Development\Python\Schirko\docs\Disaster-Recovery.md`; the server in Shared-Infrastructure-Recovery.md.
 
 ## Restore tests
 
